@@ -1,0 +1,215 @@
+{
+ "days": [
+  {
+   "day": 226,
+   "tokenId": "226",
+   "quantity": "1",
+   "priceWei": "1049990000000000",
+   "priceEth": 0.00104999,
+   "image": "https://basepaint.net/v3/0226.png",
+   "theme": "7 Deadly Sins: Envy",
+   "proposer": "taliskye.eth",
+   "palette": [
+    "#59463c",
+    "#c0614a",
+    "#496828",
+    "#a8d56b",
+    "#D3EBB5"
+   ]
+  },
+  {
+   "day": 273,
+   "tokenId": "273",
+   "quantity": "1",
+   "priceWei": "1059899970000000",
+   "priceEth": 0.00105989997,
+   "image": "https://basepaint.net/v3/0273.png",
+   "theme": "Pottery Class",
+   "proposer": "0xbheem.eth",
+   "palette": [
+    "#2c2137",
+    "#764462",
+    "#edb4a1",
+    "#a96868"
+   ]
+  },
+  {
+   "day": 207,
+   "tokenId": "207",
+   "quantity": "1",
+   "priceWei": "1078011000000000",
+   "priceEth": 0.001078011,
+   "image": "https://basepaint.net/v3/0207.png",
+   "theme": "WARNING: HIGHLY EXPLOSIVE",
+   "proposer": "buzzlightbeer.eth",
+   "palette": [
+    "#171928",
+    "#4e1c2f",
+    "#bd342a",
+    "#ed6326",
+    "#f4822b"
+   ]
+  },
+  {
+   "day": 1093,
+   "tokenId": "1093",
+   "quantity": "1",
+   "priceWei": "2100000000000000",
+   "priceEth": 0.0021,
+   "image": "https://basepaint.net/v3/1093.png",
+   "theme": "21C Collage",
+   "proposer": "fredyrim.eth",
+   "palette": [
+    "#3c42c4",
+    "#6e51c8",
+    "#a065cd",
+    "#ce79d2",
+    "#d68fb8",
+    "#dda2a3"
+   ]
+  },
+  {
+   "day": 500,
+   "tokenId": "500",
+   "quantity": "1",
+   "priceWei": "1300000000000000",
+   "priceEth": 0.0013,
+   "image": "https://basepaint.net/v3/0500.png",
+   "theme": "BasePaint Office Party",
+   "proposer": "BasePaint Team",
+   "palette": [
+    "#031741",
+    "#042a75",
+    "#0044e8",
+    "#3a78ff",
+    "#8c1919",
+    "#e95252"
+   ]
+  },
+  {
+   "day": 888,
+   "tokenId": "888",
+   "quantity": "1",
+   "priceWei": "1600000000000000",
+   "priceEth": 0.0016,
+   "image": "https://basepaint.net/v3/0888.png",
+   "theme": "Infinity",
+   "proposer": "0xE4BCe614671Ec3D0165A648eBA7026657e891832",
+   "palette": [
+    "#111323",
+    "#374566",
+    "#50785d",
+    "#8497b3",
+    "#e8dcd8",
+    "#cfb463"
+   ]
+  },
+  {
+   "day": 42,
+   "tokenId": "42",
+   "quantity": "1",
+   "priceWei": "1900000000000000",
+   "priceEth": 0.0019,
+   "image": "https://basepaint.net/v3/0042.png",
+   "theme": "Hitchhiker's Guide to the Galaxy",
+   "proposer": "BasePaint Team",
+   "palette": [
+    "#2c4954",
+    "#126c6e",
+    "#449e78",
+    "#6bede4",
+    "#eaf0ab"
+   ]
+  },
+  {
+   "day": 777,
+   "tokenId": "777",
+   "quantity": "1",
+   "priceWei": "2400000000000000",
+   "priceEth": 0.0024,
+   "image": "https://basepaint.net/v3/0777.png",
+   "theme": "Jackpot!",
+   "proposer": "armilk88.eth",
+   "palette": [
+    "#141414",
+    "#d72638",
+    "#ffd700",
+    "#228b22",
+    "#8000ff",
+    "#ff007f"
+   ]
+  },
+  {
+   "day": 350,
+   "tokenId": "350",
+   "quantity": "1",
+   "priceWei": "1200000000000000",
+   "priceEth": 0.0012,
+   "image": "https://basepaint.net/v3/0350.png",
+   "theme": "Taco Tuesday",
+   "proposer": "creamymommy.eth",
+   "palette": [
+    "#3e1a23",
+    "#7b5332",
+    "#f69b3a",
+    "#d72836",
+    "#25392e",
+    "#338433"
+   ]
+  },
+  {
+   "day": 1000,
+   "tokenId": "1000",
+   "quantity": "1",
+   "priceWei": "2800000000000000",
+   "priceEth": 0.0028,
+   "image": "https://basepaint.net/v3/1000.png",
+   "theme": "BasePaint Hall of Fame",
+   "proposer": "BasePaint Team",
+   "palette": [
+    "#1a2140",
+    "#3f4c8c",
+    "#52a3cc",
+    "#73e6e6",
+    "#c5d2d9",
+    "#a69f9d"
+   ]
+  },
+  {
+   "day": 64,
+   "tokenId": "64",
+   "quantity": "1",
+   "priceWei": "3100000000000000",
+   "priceEth": 0.0031,
+   "image": "https://basepaint.net/v3/0064.png",
+   "theme": "The Lord of the Rings",
+   "proposer": "0x432849b3BB1eD06A7feCEEE0B871B63da81Cc6Ed",
+   "palette": [
+    "#f5f6e1",
+    "#668e79",
+    "#3f4f66",
+    "#352a4f"
+   ]
+  },
+  {
+   "day": 912,
+   "tokenId": "912",
+   "quantity": "1",
+   "priceWei": "3400000000000000",
+   "priceEth": 0.0034,
+   "image": "https://basepaint.net/v3/0912.png",
+   "theme": "Baby Godzilla's Big Day Out",
+   "proposer": "deanharvey.eth",
+   "palette": [
+    "#6eb8a8",
+    "#2a584f",
+    "#74a33f",
+    "#fcffc0",
+    "#c6505a",
+    "#2f142f"
+   ]
+  }
+ ],
+ "scanned": 12,
+ "fixture": true
+}

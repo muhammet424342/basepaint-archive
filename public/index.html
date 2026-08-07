@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BasePaint Archive — collect any day, in-app</title>
+  <meta name="description" content="Only today's BasePaint canvas is mintable. This collects any of the earlier days in-app, with no marketplace detour.">
+  <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://YOUR-DOMAIN/og.png","button":{"title":"Browse the archive","action":{"type":"launch_miniapp","name":"BasePaint Archive","url":"https://YOUR-DOMAIN"}}}'>
+  <style>
+    :root { color-scheme: dark; font-family: Inter,ui-sans-serif,system-ui,sans-serif; background:#0b0d10; color:#f1f3f5 }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; padding:20px 16px 96px; background:radial-gradient(circle at 50% 0,#132038,#0b0d10 55%) }
+    header { width:min(920px,100%); margin:0 auto 22px }
+    .eyebrow { color:#5c9dff; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
+    h1 { margin:8px 0 10px; font-size:clamp(26px,6vw,40px); line-height:1.08 }
+    .lede { margin:0; max-width:60ch; color:#aab2bd; line-height:1.6 }
+    .count { margin-top:14px; color:#7d8794; font-size:13px }
+
+    .grid { width:min(920px,100%); margin:0 auto; display:grid; gap:14px;
+            grid-template-columns:repeat(auto-fill,minmax(158px,1fr)) }
+    .card { display:flex; flex-direction:column; border:1px solid #262d38; border-radius:14px;
+            background:#10141a; overflow:hidden }
+    .card img { width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#0b0d10;
+                image-rendering:pixelated }
+    .meta { padding:10px 11px 12px; display:flex; flex-direction:column; gap:3px; flex:1 }
+    .day { font-weight:800; font-size:14px }
+    .theme { color:#98a2b0; font-size:12px; min-height:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+    .price { margin-top:4px; color:#e9eef6; font-size:13px; font-weight:700 }
+    .palette { display:flex; gap:3px; margin-top:6px }
+    .palette i { width:11px; height:11px; border-radius:3px; border:1px solid #0006 }
+
+    button { margin:0 11px 11px; padding:10px; border:0; border-radius:10px; color:#07101c;
+             background:#5c9dff; font:inherit; font-size:13px; font-weight:800; cursor:pointer }
+    button:disabled { opacity:.55; cursor:progress }
+
+    .note { width:min(920px,100%); margin:26px auto 0; color:#7d8794; font-size:13px; line-height:1.6 }
+    .note a { color:#9dbdff }
+    #buyStatus { position:fixed; left:0; right:0; bottom:0; padding:13px 16px; min-height:46px;
+                 background:#0e1319f2; border-top:1px solid #262d38; color:#c6cedb; font-size:13px;
+                 text-align:center; backdrop-filter:blur(6px) }
+    #buyStatus a { color:#9dbdff; margin-left:6px }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Base / Seaport / ERC-1155</div>
+    <h1>The BasePaint archive, collectible in-app.</h1>
+    <p class="lede">A new canvas is painted every day, but only today's is mintable. Every earlier day
+      already exists on Base and is sitting behind a marketplace detour. These are the days you can
+      collect right now — cheapest first, bought without leaving the app.</p>
+    <div class="count" id="count">Loading live listings…</div>
+  </header>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <p class="note">Prices are live Seaport listings from OpenSea. Before the wallet prompt the app
+    re-checks the chain, the exact day, the collection contract, the Seaport target, the quantity and
+    a hard price cap. Open source:
+    <a href="https://github.com/muhammet424342/basepaint-archive" target="_blank" rel="noopener noreferrer">basepaint-archive</a>.</p>
+
+  <div id="buyStatus" aria-live="polite"></div>
+
+  <script>
+    window.MINIAPP_COLLECTION_CONTRACT = "0xBa5e05cb26b78eDa3A2f8e3b3814726305dcAc83";
+    window.MINIAPP_FALLBACK_URL = "https://opensea.io/assets/base/0xBa5e05cb26b78eDa3A2f8e3b3814726305dcAc83";
+    window.MINIAPP_CHAIN_ID = 8453;
+    // Floor sits near 0.001 ETH; this cap stops a mispriced or hostile listing from being signed.
+    window.MINIAPP_MAX_CHECKOUT_WEI = "50000000000000000";
+    window.MINIAPP_MAX_CHECKOUT_QUANTITY = "1";
+  </script>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const eth = (value) => Number(value).toFixed(5).replace(/0+$/, "").replace(/\.$/, "");
+
+    function card(row) {
+      const node = document.createElement("article");
+      node.className = "card";
+
+      const img = document.createElement("img");
+      img.src = row.image;
+      img.alt = row.theme ? `BasePaint day ${row.day}: ${row.theme}` : `BasePaint day ${row.day}`;
+      img.loading = "lazy";
+      node.append(img);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const day = document.createElement("div");
+      day.className = "day";
+      day.textContent = `Day #${row.day}`;
+      meta.append(day);
+
+      const theme = document.createElement("div");
+      theme.className = "theme";
+      theme.textContent = row.theme || "";
+      if (row.theme) theme.title = row.theme;
+      meta.append(theme);
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = `${eth(row.priceEth)} ETH`;
+      meta.append(price);
+
+      if (row.palette?.length) {
+        const palette = document.createElement("div");
+        palette.className = "palette";
+        for (const colour of row.palette) {
+          const swatch = document.createElement("i");
+          swatch.style.background = colour;
+          palette.append(swatch);
+        }
+        meta.append(palette);
+      }
+
+      node.append(meta);
+
+      const button = document.createElement("button");
+      button.dataset.buyToken = row.tokenId;
+      const label = document.createElement("span");
+      label.textContent = `Collect #${row.day}`;
+      button.append(label);
+      node.append(button);
+
+      return node;
+    }
+
+    (async () => {
+      try {
+        const response = await fetch("/api/days", { headers: { accept: "application/json" } });
+        const data = await response.json();
+        if (!response.ok || data.error) throw new Error(data.error || `days_${response.status}`);
+        if (!data.days?.length) {
+          count.textContent = "No days are listed right now. Check back shortly.";
+          return;
+        }
+        count.textContent = `${data.days.length} days collectible right now, cheapest first.`;
+        const fragment = document.createDocumentFragment();
+        for (const row of data.days) fragment.append(card(row));
+        grid.append(fragment);
+      } catch (error) {
+        count.textContent = "Live listings are unavailable right now.";
+        console.error("[archive]", error);
+      }
+    })();
+  </script>
+  <script type="module" src="/buy.js"></script>
+</body>
+</html>
