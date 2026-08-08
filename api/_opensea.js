@@ -10,38 +10,29 @@ async function timedFetch(url, init = {}, timeoutMs = 9000) {
   finally { clearTimeout(timer); }
 }
 
-/**
- * The keyless "agent key" is a courtesy fallback only. Measured behaviour: it starts
- * answering 401 after a couple of requests, so a real OPENSEA_API_KEY is required in
- * production and this path exists purely so a fresh clone does something on first run.
- */
-async function mintKey() {
-  const response = await timedFetch(`${OS}/auth/keys`, {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: "{}"
-  });
-  if (!response.ok) throw new Error(`api_key_unavailable_${response.status}`);
-  const key = (await response.json()).api_key;
-  if (!key) throw new Error("api_key_missing");
-  cachedKey = key;
+function configuredApiKey() {
+  const key = String(process.env.OPENSEA_API_KEY || "").trim();
+  if (!key) {
+    const error = new Error("opensea_not_configured");
+    error.code = "OPENSEA_NOT_CONFIGURED";
+    throw error;
+  }
   return key;
 }
-
 function headersFor(key) {
   return { accept: "application/json", "content-type": "application/json", "x-api-key": key };
 }
 
 /** Returns a fetch wrapper that carries the API key and re-mints it once on an auth failure. */
 export async function openseaClient() {
-  let key = cachedKey || process.env.OPENSEA_API_KEY || await mintKey();
+  const key = cachedKey || configuredApiKey();
   let headers = headersFor(key);
   return async function call(url, init = {}) {
     let response = await timedFetch(url, { ...init, headers });
     if (response.status === 401 || response.status === 403) {
-      key = await mintKey();
-      headers = headersFor(key);
-      response = await timedFetch(url, { ...init, headers });
+      const error = new Error("opensea_api_key_rejected");
+      error.code = "OPENSEA_API_KEY_REJECTED";
+      throw error;
     }
     return response;
   };

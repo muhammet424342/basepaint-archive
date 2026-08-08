@@ -169,6 +169,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error("[buy-api]", error);
+    if (error?.code === "OPENSEA_NOT_CONFIGURED") return res.status(503).json({ error: "opensea_not_configured" });
+    if (error?.code === "OPENSEA_API_KEY_REJECTED") return res.status(502).json({ error: "opensea_api_key_rejected" });
     return res.status(500).json({ error: "checkout_unavailable" });
   }
 }
